@@ -32,7 +32,16 @@ else
   echo "    '## Machine: <name> (hosts: \`$H\`)', replacing the template's [name] section if it is still there (global CLAUDE.md section 8)."
   [ -f .claude/SETUP.md ] && { echo; echo "=== .claude/SETUP.md as it stands ==="; cat .claude/SETUP.md; }
 fi
-[ -f .claude/tasks/BOARD.md ] && { echo; echo "=== .claude/tasks/BOARD.md ==="; cat .claude/tasks/BOARD.md; }
-[ -f TODO.md ] && { echo; echo "=== TODO.md ==="; cat TODO.md; }
+# Open work only, one cut line each: a long message is replaced by a 2 KB preview, so it must stay under about 9 KB.
+if [ -f .claude/tasks/BOARD.md ]; then
+  echo; echo "=== .claude/tasks/BOARD.md, rows not done (task | status; cut -- open the file for the rest) ==="
+  awk -F'|' '/^\|/ && $2 !~ /^ *(Task *$|-)/ && tolower($4) !~ /^ *done/ {print substr($2, 2, 150) "|" substr($4, 1, 110)}' .claude/tasks/BOARD.md
+fi
+if [ -f TODO.md ]; then
+  echo; echo "=== TODO.md, open top-level items (line: text; cut -- open the file at that line) ==="
+  grep -nE '^[-*] \[ \]' TODO.md | cut -c1-140
+  grep -qE '^[[:space:]]*[-*] \[ \]' TODO.md || { echo "(no '- [ ]' items; the file starts:)"; head -c 2000 TODO.md; echo; }
+  echo "Nested open items: $(grep -cE '^[[:space:]]+[-*] \[ \]' TODO.md). List them: grep -nE '^[[:space:]]+[-*] \[ \]' TODO.md"
+fi
 [ -f CHANGELOG.md ] && { echo; echo "=== CHANGELOG.md, last 3 entries (headings) ==="; grep -n '^## ' CHANGELOG.md | head -3 | cut -c1-300; }
 exit 0

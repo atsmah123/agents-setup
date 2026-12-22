@@ -107,7 +107,7 @@ templates/project/            what each project's .claude/ folder starts from (c
 ├── CLAUDE.md                 project header to fill in; how sessions split work (below)
 ├── SETUP.md                  this machine's paths, environment and compute; one section per machine
 ├── settings.json             permissions (no edits to secrets, ask before commit/push) and the startup hook
-├── scripts/session_start.sh  shows the session SETUP.md, the task board, TODO and recent CHANGELOG entries
+├── scripts/session_start.sh  shows the session SETUP.md, unfinished board rows, open TODO items and recent CHANGELOG entries
 ├── context/ research/ docs/  notes about the project, its research, and finished reports
 └── tasks/                    working history by phase, with templates for steps, handoffs and post-mortems
 envs/projects.yml             an optional shared Python env for projects without their own

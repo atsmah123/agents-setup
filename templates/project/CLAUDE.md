@@ -15,8 +15,9 @@ Decide your role first:
   hands long work to workers.
 - **Worker:** a session started from a handoff prompt. It carries out one task doc.
 
-`.claude/scripts/session_start.sh` (a SessionStart hook) prints BOARD, TODO and the latest
-CHANGELOG headings into every new session.
+`.claude/scripts/session_start.sh` (a SessionStart hook) prints the machine setup, the BOARD rows
+not done, the open top-level TODO items (cut to one line each) and the latest CHANGELOG headings into every
+new session. It is a summary: open the files for the rest.
 
 The SUPERVISOR reads these BEFORE its first answer -- every session, also one resumed mid-task:
 
