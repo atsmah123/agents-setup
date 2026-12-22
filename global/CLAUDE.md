@@ -2,7 +2,7 @@
 
 Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+For trivial tasks, use judgment.
 
 ## 1. Think Before Coding
 
@@ -119,3 +119,20 @@ environment.
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+
+---
+
+## 9. Asking the user questions
+
+**Every question that needs the user's answer is asked in one fixed format** (user, 2026-12-21):
+
+- **Numbered, one list per message**, so the user can answer "1 (a), 2 (b) ..." or "1-13 as recommended".
+- **All at once:** put every question that is open now in that list, rather than a few per message.
+- **Each question is a full, standalone sentence in bold**, ending in "?", readable without the surrounding text:
+  name the thing it is about (which worker, case, file or setting), never "this" or "the above".
+- **Lettered options under it**: (a), (b), ... each saying in plain words what happens if chosen. Include "(name which)"
+  or "(say how)" when the user may give their own.
+- **A "Recommended:" line** after the options, with one short reason when it is not obvious.
+- **Grouped by what it affects** (a worker, a case, a step), under short headings.
+- **Split by urgency:** "Needed before <the next action>" first, then "Can wait", so the user sees what blocks work.
+- Only real open questions: nothing already decided, no status lines or summaries mixed into the list.

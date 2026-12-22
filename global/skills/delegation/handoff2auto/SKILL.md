@@ -44,8 +44,9 @@ than a five-minute question now. So before drafting, work through what's still u
   a light task over-documented wastes the user's time reviewing it, a genuinely risky one
   under-documented sends the handoff agent in without what it needs.
 
-Use `AskUserQuestion` for anything with discrete options, plain questions otherwise. Don't move
-on until these are actually resolved, not just asked.
+Ask all of the open ones in one message, in the format of global `CLAUDE.md` section 9 (numbered,
+lettered options, a "Recommended:" line), not with `AskUserQuestion`. Don't move on until these are
+actually resolved, not just asked.
 
 ### 2. Find the template and the task-folder convention
 
