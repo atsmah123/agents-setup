@@ -136,3 +136,12 @@ environment.
 - **Grouped by what it affects** (a worker, a case, a step), under short headings.
 - **Split by urgency:** "Needed before <the next action>" first, then "Can wait", so the user sees what blocks work.
 - Only real open questions: nothing already decided, no status lines or summaries mixed into the list.
+
+---
+
+## 10. Prompts for worker sessions
+
+**Every prompt the user is to paste into a worker session starts with the task's number and name** (user, 2026-12-23):
+`Task 09-13: reference area per span and unlikely liquids.` This holds for handoff prompts and for later messages to a
+running worker (go-aheads, corrections). The user starts workers from Remote Control, where sessions have only auto-generated
+names. When telling the user about a worker, give its task number and name too, never only the session name.

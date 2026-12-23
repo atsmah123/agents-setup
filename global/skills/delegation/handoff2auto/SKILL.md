@@ -132,7 +132,11 @@ Fill in every section using what step 1 surfaced. A few things worth getting rig
 ### 4. Write the handoff message
 
 A short, pasteable, standalone message -- not a file the receiving agent has to go find first,
-though it should point at the task doc as the full reference. Include:
+though it should point at the task doc as the full reference.
+
+Its first line is the task's number and name, before anything else: `Task 09-13: reference area per span and
+unlikely liquids. You are a WORKER.` Sessions started from Remote Control have only auto-generated names, so
+this line is how the user tells them apart. Then include:
 
 1. Working directory.
 2. A pointer to the task doc, with an instruction to read it in full before doing anything else.
