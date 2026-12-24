@@ -102,6 +102,8 @@ private.sh                    the optional private project files (save / restore
 init-project.sh <dir>         adds the project template to one folder (setup.sh runs it for you)
 global/                       linked into ~/.claude
 ├── CLAUDE.md                 guidelines for every session
+├── hooks/name_session.py    names a session after its "Task <number>: <name>" line; not wired by setup.sh: add it to
+│                             ~/.claude/settings.json as a UserPromptSubmit hook, ending in `|| true`
 └── skills/<group>/<skill>/   skills, grouped by what they do
 templates/project/            what each project's .claude/ folder starts from (copied, then yours to fill in)
 ├── CLAUDE.md                 project header to fill in; how sessions split work (below)

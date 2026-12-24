@@ -145,3 +145,7 @@ environment.
 `Task 09-13: reference area per span and unlikely liquids.` This holds for handoff prompts and for later messages to a
 running worker (go-aheads, corrections). The user starts workers from Remote Control, where sessions have only auto-generated
 names. When telling the user about a worker, give its task number and name too, never only the session name.
+
+**A session's name is not proof of which task it runs** (user, 2026-12-24): automatic titles drop the task number after the first messages. A hook
+(`global/hooks/name_session.py` in agents-setup, wired in `~/.claude/settings.json`) names a session from its first "Task <number>: <name>"
+line, but may be missing on another machine. Identify a worker by its task number, task doc (Live status log) and worktree.
